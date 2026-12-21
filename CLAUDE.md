@@ -8,9 +8,9 @@ A meditation timer PWA: plain static HTML/CSS/vanilla JS, no build step, no depe
 
 ## Architecture
 
-- `app.js` is the whole app, one script with no modules. Sections: settings/persistence, Web Audio synthesis, setup UI, session loop.
+- `app.js` is the whole app, one script with no modules. Sections: settings/persistence, recorded-audio playback, setup UI, session loop.
 - **Settings** live in a `settings` object, persisted per key in `localStorage` via the `store` helper and clamped/validated on load. When adding a setting, follow the existing pattern: default, clamp on load, `renderSetup()` display, change handler that calls `store.set`.
-- **Sound** is synthesized (no audio files): `strike()` builds one strike from inharmonic partials (each a detuned oscillator pair for slow beating), plus a noise "tock", routed through a shared graph (`audioGraph()`: dry + convolution reverb + compressor). `SOUNDS` defines the five instruments (large/small Tibetan bowl, crystal bowl, rin, tingsha): base frequency, partials, click level and the button's SVG icon. The `AudioContext` must be unlocked from a user gesture (`unlockAudio()`), which `startSession()` does.
+- **Sound** is recorded audio: `SOUNDS` defines the five instruments (large/small Tibetan bowl, crystal bowl, rin, tingsha) with an MP3 in `sounds/` and the button's SVG icon. Recordings are CC0 (see `CREDITS.md`), trimmed and loudness-matched to about -17.5 LUFS. Files are fetched at startup and decoded once the `AudioContext` exists (`loadSound()`); `playBells()` schedules buffer sources on the audio clock. The `AudioContext` must be unlocked from a user gesture (`unlockAudio()`), which `startSession()` does.
 - **Session** runs on `setInterval` but uses absolute `Date.now()` deadlines (countdown end, session end), so it stays correct after backgrounding. Bells are scheduled on the audio clock via `ctx.currentTime`. A screen wake lock is held while a session runs and re-acquired on `visibilitychange`.
 - The progress ring is an SVG circle driven via `strokeDashoffset` from 100 to 0, which assumes `pathLength="100"` on the circle in `index.html`.
 - `quotes.js` holds the `QUOTES` array (`[author or reference, text]` pairs, loaded before `app.js`); `showQuote()` picks a random one for the completion screen. Only add quotes traced to a real source.
