@@ -1,5 +1,5 @@
 // Bump CACHE on every deploy so clients drop old files.
-const CACHE = 'meditate-v43';
+const CACHE = 'meditate-v44';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'quotes.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'sounds/large-bowl.mp3', 'sounds/small-bowl.mp3', 'sounds/crystal-bowl.mp3', 'sounds/rin.mp3', 'sounds/tingsha.mp3'];
 
 self.addEventListener('install', (e) => {

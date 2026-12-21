@@ -6,7 +6,6 @@
   --text: #eeecff;
   --muted: rgba(238, 236, 255, .6);
   --accent: #e8cfa0;
-  --on-accent: #14172b;
   --glow: rgba(232, 207, 160, .16);
 }
 html { background: var(--bg); }
@@ -105,10 +104,6 @@ button.primary {
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  background: var(--accent);
-  border-color: transparent;
-  color: var(--on-accent);
-  box-shadow: 0 8px 32px rgba(232, 207, 160, .2), inset 0 1px 0 rgba(255, 255, 255, .35);
 }
 
 /* session */
