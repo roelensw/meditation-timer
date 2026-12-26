@@ -97,94 +97,6 @@
         display: none;
         z-index: 10;
       }
-      /* ---------- WebXR-debugpaneel ---------- */
-      #debug-panel {
-        position: fixed;
-        top: 1rem;
-        right: 1rem;
-        width: min(34rem, calc(100vw - 2rem));
-        max-height: calc(100dvh - 2rem);
-        overflow-y: auto;
-        padding: 1rem 1.1rem 1.1rem;
-        border-radius: 1rem;
-        background: rgba(16, 22, 30, 0.9);
-        border: 1px solid rgba(255, 214, 170, 0.35);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-        z-index: 5;
-      }
-      #debug-panel h2 {
-        margin: 0 0 0.35rem;
-        font-size: 1.3rem;
-        font-weight: normal;
-        letter-spacing: 0.02em;
-      }
-      #debug-panel .debug-intro {
-        margin: 0 0 0.4rem;
-        font-size: 1rem;
-        line-height: 1.45;
-        color: #f3e3cb;
-      }
-      .debug-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin: 0.7rem 0;
-      }
-      .debug-buttons button {
-        min-height: 3.2rem;
-        border-radius: 0.7rem;
-        padding: 0.7rem 0.9rem;
-        font-family: ui-monospace, Menlo, Consolas, monospace;
-        font-size: 1rem;
-        text-align: left;
-        overflow-wrap: anywhere;
-      }
-      .debug-buttons button.check {
-        font-family: inherit;
-        font-weight: bold;
-        font-size: 1.08rem;
-        text-align: center;
-      }
-      #debug-log {
-        font-family: ui-monospace, Menlo, Consolas, monospace;
-        font-size: 1rem;
-        line-height: 1.5;
-        background: rgba(0, 0, 0, 0.5);
-        border: 1px solid rgba(255, 214, 170, 0.3);
-        border-radius: 0.7rem;
-        padding: 0.7rem 0.8rem;
-        height: 16rem;
-        overflow-y: auto;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-      }
-      #debug-log .ok { color: #7ee2a0; }
-      #debug-log .fail { color: #ff9d9d; }
-      #debug-log .info { color: #f3e3cb; }
-      .debug-log-actions {
-        display: flex;
-        gap: 0.6rem;
-        flex-wrap: wrap;
-        margin-top: 0.6rem;
-      }
-      .debug-log-actions button { flex: 1 1 10rem; }
-      @media (min-width: 1100px) {
-        /* Hoofdpaneel links, debugpaneel rechts: geen overlap. */
-        .panel { left: 1rem; transform: none; }
-        #debug-panel { width: min(34rem, calc(100vw - 34rem)); }
-      }
-      @media (max-width: 1099px) {
-        #debug-panel {
-          left: 0.75rem;
-          right: 0.75rem;
-          top: 0.75rem;
-          width: auto;
-          max-height: 52dvh;
-        }
-        #debug-log { height: 10rem; }
-      }
       @media (max-width: 520px) {
         .panel { padding: 0.8rem 0.95rem 0.9rem; }
         .panel h1 { font-size: 1.15rem; }
@@ -215,32 +127,6 @@
       </div>
       <p class="hint">Open deze pagina in de Meta Quest Browser en tik op “Enter VR”.
          Buiten VR kun je slepen om rond te kijken.</p>
-    </section>
-
-    <section id="debug-panel" aria-label="WebXR-debugpaneel">
-      <h2>WebXR-debug</h2>
-      <p class="debug-intro">Klik de knoppen één voor één, van boven naar beneden.
-         Elke knop doet zijn eigen aanvraag. Maak daarna een screenshot van het log
-         hieronder, of kopieer het met “Log kopiëren” en stuur het door.
-         Kom je met een testknop in VR, verlaat VR dan weer om de volgende te testen.</p>
-      <div class="debug-buttons">
-        <button id="debug-env" class="check" type="button">Omgevingscheck</button>
-        <button id="debug-supported" class="check" type="button">isSessionSupported (immersive-vr / immersive-ar / inline)</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{}">Aanvraag immersive-vr {}</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;optionalFeatures&quot;:[&quot;local-floor&quot;]}">Aanvraag immersive-vr { optionalFeatures: ['local-floor'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;requiredFeatures&quot;:[&quot;local-floor&quot;]}">Aanvraag immersive-vr { requiredFeatures: ['local-floor'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;optionalFeatures&quot;:[&quot;bounded-floor&quot;]}">Aanvraag immersive-vr { optionalFeatures: ['bounded-floor'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;requiredFeatures&quot;:[&quot;bounded-floor&quot;]}">Aanvraag immersive-vr { requiredFeatures: ['bounded-floor'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;optionalFeatures&quot;:[&quot;local-floor&quot;,&quot;bounded-floor&quot;]}">Aanvraag immersive-vr { optionalFeatures: ['local-floor', 'bounded-floor'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;optionalFeatures&quot;:[&quot;hand-tracking&quot;]}">Aanvraag immersive-vr { optionalFeatures: ['hand-tracking'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-vr" data-options="{&quot;optionalFeatures&quot;:[&quot;layers&quot;]}">Aanvraag immersive-vr { optionalFeatures: ['layers'] }</button>
-        <button class="debug-request" type="button" data-mode="immersive-ar" data-options="{}">Aanvraag immersive-ar {}</button>
-      </div>
-      <div id="debug-log" aria-live="polite" aria-label="Debuglog"></div>
-      <div class="debug-log-actions">
-        <button id="debug-copy" type="button">Log kopiëren</button>
-        <button id="debug-clear" type="button">Log wissen</button>
-      </div>
     </section>
 
     <script>
@@ -5488,32 +5374,10 @@ three/build/three.module.js:
           return name + " - " + message;
         }
 
-        /* ---------- Debuglog ---------- */
-
-        var debugLogEl = document.getElementById("debug-log");
-
-        function debugLog(text, kind) {
-          if (!debugLogEl) return;
-          var now = new Date();
-          function pad(n) { return (n < 10 ? "0" : "") + n; }
-          var stamp = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-          var line = document.createElement("div");
-          line.className = kind || "info";
-          line.textContent = "[" + stamp + "] " + text;
-          debugLogEl.appendChild(line);
-          debugLogEl.scrollTop = debugLogEl.scrollHeight;
-        }
-
-        // Koppelt een toegekende sessie aan de renderer (gebruikt door
-        // zowel Enter VR als de debug-testknoppen) en logt het resultaat.
-        function attachSession(session, label) {
+        // Koppelt een toegekende sessie aan de renderer.
+        function attachSession(session) {
           currentSession = session;
           var features = session.enabledFeatures;
-          debugLog(label + " GELUKT — enabledFeatures: " +
-                   (features ? "[" + features.join(", ") + "]" : "niet beschikbaar"), "ok");
-          session.addEventListener("end", function () {
-            debugLog(label + " — sessie beëindigd (end-event).", "info");
-          });
           // Three.js vraagt in setSession exact de ingestelde reference
           // space aan en heeft geen eigen fallback: zonder toegekende
           // local-floor zou dat alsnog mislukken. Kijk dus eerst wat de
@@ -5531,8 +5395,6 @@ three/build/three.module.js:
           }
           renderer.xr.setSession(session).then(function () {
             startingSession = false;
-            debugLog(label + " — scène gekoppeld (reference space: " +
-                     (hasLocalFloor ? "local-floor" : "local") + "). Je zit in de meditatiekamer.", "ok");
             setStatus(hasLocalFloor
               ? "Je bent in VR. Adem rustig mee met de bol."
               : "Je bent in VR (zonder vloer-tracking, ooghoogte geschat). Adem rustig mee met de bol.");
@@ -5545,7 +5407,6 @@ three/build/three.module.js:
             currentSession = null;
             rig.position.set(0, 1.6, 0.6);
             var message = "VR-sessie startte, maar de scène kon er niet aan gekoppeld worden: " + errorText(err);
-            debugLog(label + " MISLUKT bij koppelen aan de scène: " + errorText(err), "fail");
             // Sessie netjes afsluiten; de fout pas daarna tonen, zodat
             // de sessionend-melding hem niet overschrijft.
             if (session.end) {
@@ -5556,119 +5417,6 @@ three/build/three.module.js:
             }
           });
         }
-
-        /* ---------- Debugknoppen ---------- */
-
-        document.getElementById("debug-env").addEventListener("click", function () {
-          debugLog("Omgevingscheck:", "info");
-          debugLog("userAgent: " + navigator.userAgent, "info");
-          debugLog("isSecureContext: " + window.isSecureContext,
-                   window.isSecureContext ? "ok" : "fail");
-          var inIframe;
-          try {
-            inIframe = window.self !== window.top;
-          } catch (err) {
-            inIframe = "onbekend (" + errorText(err) + ")";
-          }
-          debugLog("Pagina zit in een iframe: " + inIframe, "info");
-          debugLog("navigator.xr aanwezig: " + !!navigator.xr,
-                   navigator.xr ? "ok" : "fail");
-          if (navigator.permissions && navigator.permissions.query) {
-            try {
-              navigator.permissions.query({ name: "xr-spatial-tracking" }).then(function (result) {
-                debugLog("permissions 'xr-spatial-tracking': " + result.state,
-                         result.state === "granted" ? "ok" :
-                         result.state === "denied" ? "fail" : "info");
-              }).catch(function (err) {
-                debugLog("permissions 'xr-spatial-tracking' query MISLUKT: " + errorText(err), "fail");
-              });
-            } catch (err) {
-              debugLog("permissions 'xr-spatial-tracking' niet ondersteund: " + errorText(err), "fail");
-            }
-          } else {
-            debugLog("navigator.permissions.query niet beschikbaar", "fail");
-          }
-        });
-
-        document.getElementById("debug-supported").addEventListener("click", function () {
-          var modes = ["immersive-vr", "immersive-ar", "inline"];
-          if (!navigator.xr) {
-            debugLog("isSessionSupported MISLUKT: navigator.xr ontbreekt in deze browser.", "fail");
-            return;
-          }
-          modes.forEach(function (mode) {
-            try {
-              navigator.xr.isSessionSupported(mode).then(function (supported) {
-                debugLog("isSessionSupported('" + mode + "'): " + supported,
-                         supported ? "ok" : "fail");
-              }).catch(function (err) {
-                debugLog("isSessionSupported('" + mode + "') MISLUKT: " + errorText(err), "fail");
-              });
-            } catch (err) {
-              debugLog("isSessionSupported('" + mode + "') MISLUKT: " + errorText(err), "fail");
-            }
-          });
-        });
-
-        // Elke testknop doet zijn aanvraag rechtstreeks in de eigen
-        // klik-handler (user activation), met exact de opties uit het
-        // label. Zo is per feature te zien wat de Quest weigert.
-        var debugRequestBtns = document.querySelectorAll(".debug-request");
-        Array.prototype.forEach.call(debugRequestBtns, function (btn) {
-          btn.addEventListener("click", function () {
-            var label = btn.textContent.trim();
-            if (currentSession || startingSession) {
-              debugLog(label + " — overgeslagen: er loopt al een sessie. Verlaat eerst VR.", "info");
-              return;
-            }
-            if (!navigator.xr) {
-              debugLog(label + " MISLUKT: navigator.xr ontbreekt in deze browser.", "fail");
-              return;
-            }
-            ensureAudio(); // binnen de tik, zodat de gong in VR mag klinken
-            startingSession = true;
-            debugLog(label + " — aanvraag gestart…", "info");
-            var options = JSON.parse(btn.getAttribute("data-options"));
-            navigator.xr.requestSession(btn.getAttribute("data-mode"), options)
-              .then(function (session) { attachSession(session, label); })
-              .catch(function (err) {
-                startingSession = false;
-                debugLog(label + " MISLUKT: " + errorText(err), "fail");
-              });
-          });
-        });
-
-        document.getElementById("debug-copy").addEventListener("click", function () {
-          var text = debugLogEl ? debugLogEl.innerText : "";
-          function fallbackCopy() {
-            var area = document.createElement("textarea");
-            area.value = text;
-            area.style.position = "fixed";
-            area.style.opacity = "0";
-            document.body.appendChild(area);
-            area.select();
-            var copied = false;
-            try { copied = document.execCommand("copy"); } catch (err) { copied = false; }
-            document.body.removeChild(area);
-            debugLog(copied ? "Log gekopieerd (fallback)." :
-                              "Log kopiëren MISLUKT: maak een screenshot van het log.",
-                     copied ? "ok" : "fail");
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              debugLog("Log gekopieerd naar het klembord.", "ok");
-            }).catch(function () { fallbackCopy(); });
-          } else {
-            fallbackCopy();
-          }
-        });
-
-        document.getElementById("debug-clear").addEventListener("click", function () {
-          if (debugLogEl) debugLogEl.innerHTML = "";
-          debugLog("Log gewist.", "info");
-        });
-
-        debugLog("Debugpaneel klaar. Klik de knoppen één voor één van boven naar beneden.", "info");
 
         // De knop blijft altijd klikbaar. isSessionSupported is alleen
         // informatief: als spatial tracking nog geblokkeerd is, kan die
@@ -5726,11 +5474,10 @@ three/build/three.module.js:
             }
             navigator.xr.requestSession("immersive-vr", attempts[index])
               .then(function (session) {
-                attachSession(session, "Enter VR poging " + (index + 1));
+                attachSession(session);
               })
               .catch(function (err) {
                 errors[index] = errorText(err);
-                debugLog("Enter VR poging " + (index + 1) + " MISLUKT: " + errors[index], "fail");
                 tryAttempt(index + 1);
               });
           }
@@ -5846,71 +5593,18 @@ three/build/three.module.js:
 
         /* ---------- Starten ---------- */
 
-        // Normaal zit Three.js hierboven inline in de pagina en start de
-        // scène meteen, zonder netwerk. Alleen als dat om een of andere
-        // reden toch niet gelukt is, proberen we het via CDN's, elk met
-        // een ruime timeout, en tonen we bij definitief falen de exacte fout.
+        // Three.js zit hierboven inline in de pagina, dus de scène
+        // start meteen en er hoeft niets extern geladen te worden.
         if (typeof THREE !== "undefined") {
           startApp();
         } else {
-          loadThreeFromCdn();
-        }
-
-        function loadThreeFromCdn() {
-          var statusEl2 = document.getElementById("status");
+          var message = "De 3D-bibliotheek kon niet laden. Herlaad de pagina.";
+          document.getElementById("status").textContent = message;
           var errorEl2 = document.getElementById("error");
-          var sources = [
-            "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
-            "https://unpkg.com/three@0.160.0/build/three.min.js",
-            "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
-          ];
-          var failures = [];
-          var index = 0;
-
-          function attempt() {
-            if (index >= sources.length) {
-              var message = "De 3D-bibliotheek kon niet laden. Pogingen: " + failures.join(" | ");
-              statusEl2.textContent = message;
-              errorEl2.textContent = message;
-              errorEl2.style.display = "block";
-              return;
-            }
-            var url = sources[index];
-            statusEl2.textContent = "3D-bibliotheek laden via reservebron " + (index + 1) + " van " + sources.length + "…";
-            var script = document.createElement("script");
-            var settled = false;
-            var timer = setTimeout(function () {
-              if (settled) return;
-              settled = true;
-              failures.push(url + " (timeout na 15 seconden)");
-              index++;
-              attempt();
-            }, 15000);
-            script.onload = function () {
-              if (settled) return;
-              settled = true;
-              clearTimeout(timer);
-              if (typeof THREE !== "undefined") {
-                startApp();
-              } else {
-                failures.push(url + " (geladen, maar THREE ontbreekt)");
-                index++;
-                attempt();
-              }
-            };
-            script.onerror = function () {
-              if (settled) return;
-              settled = true;
-              clearTimeout(timer);
-              failures.push(url + " (laadfout)");
-              index++;
-              attempt();
-            };
-            script.src = url;
-            document.head.appendChild(script);
-          }
-          attempt();
+          errorEl2.textContent = message;
+          errorEl2.style.display = "block";
         }
+
       })();
     </script>
   </body>
